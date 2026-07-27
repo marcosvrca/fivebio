@@ -158,35 +158,4 @@
       });
     });
   });
-
-  // Videos: play on demand, pause others
-  const videoCards = Array.from(document.querySelectorAll("[data-video]"));
-
-  videoCards.forEach((card) => {
-    const playBtn = card.querySelector(".video-card__play");
-    const video = card.querySelector("video");
-    if (!playBtn || !video) return;
-
-    playBtn.addEventListener("click", async () => {
-      videoCards.forEach((other) => {
-        if (other === card) return;
-        const otherVideo = other.querySelector("video");
-        other.classList.remove("is-playing");
-        if (otherVideo) {
-          otherVideo.pause();
-        }
-      });
-
-      card.classList.add("is-playing");
-      try {
-        await video.play();
-      } catch (_) {
-        // user gesture / autoplay policies
-      }
-    });
-
-    video.addEventListener("ended", () => {
-      card.classList.remove("is-playing");
-    });
-  });
 })();

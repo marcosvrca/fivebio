@@ -69,7 +69,7 @@
     });
   });
 
-  // WhatsApp deep links
+  // Catalog WhatsApp deep links
   document.querySelectorAll("[data-wa-text]").forEach((btn) => {
     const text = btn.getAttribute("data-wa-text") || "";
     btn.setAttribute("href", `https://wa.me/${WA}?text=${encodeURIComponent(text)}`);
@@ -126,24 +126,4 @@
 
     restart();
   }
-
-  // Videos
-  const videoCards = Array.from(document.querySelectorAll("[data-video]"));
-  videoCards.forEach((card) => {
-    const playBtn = card.querySelector(".video-card__play");
-    const video = card.querySelector("video");
-    if (!playBtn || !video) return;
-
-    playBtn.addEventListener("click", async () => {
-      videoCards.forEach((other) => {
-        if (other === card) return;
-        other.classList.remove("is-playing");
-        other.querySelector("video")?.pause();
-      });
-      card.classList.add("is-playing");
-      try { await video.play(); } catch (_) {}
-    });
-
-    video.addEventListener("ended", () => card.classList.remove("is-playing"));
-  });
 })();
