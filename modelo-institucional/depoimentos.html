@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/modelo-institucional/" />
+  <meta name="description" content="Depoimentos reais de clientes Five Bio Clinic Injectables." />
+  <title>Depoimentos — Five Bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="../imagens/logo.jpg" type="image/jpeg" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__brand" href="index.html">
+        <img src="../imagens/logo.jpg" alt="Five Bio" width="48" height="48" />
+        <span><strong>Five Bio</strong><small>Clinic Injectables</small></span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" id="nav-toggle"><span></span><span></span></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="index.html">Apresentação</a></li>
+        <li><a href="ofertas.html">Ofertas</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="conteudo.html">Conteúdo</a></li>
+        <li><a href="depoimentos.html">Depoimentos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+      <a class="btn btn--whatsapp btn--sm nav__cta" href="https://wa.me/5563974002355?text=Ol%C3%A1!%20Vi%20os%20depoimentos%20e%20quero%20agendar." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Prova social</p>
+        <h1>Quem sente, recomenda</h1>
+        <p>Depoimentos em vídeo para gerar confiança — e um espaço fácil de atualizar conforme novos relatos chegam.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="videos-grid">
+          <article class="video-card" data-video>
+            <button type="button" class="video-card__play" aria-label="Reproduzir depoimento 1"><span>Depoimento</span><strong>01</strong></button>
+            <video preload="none" controls playsinline><source src="../videos/depoimento1.mp4" type="video/mp4" /></video>
+          </article>
+          <article class="video-card" data-video>
+            <button type="button" class="video-card__play" aria-label="Reproduzir depoimento 2"><span>Depoimento</span><strong>02</strong></button>
+            <video preload="none" controls playsinline><source src="../videos/depoimento2.mp4" type="video/mp4" /></video>
+          </article>
+          <article class="video-card" data-video>
+            <button type="button" class="video-card__play" aria-label="Reproduzir depoimento 3"><span>Depoimento</span><strong>03</strong></button>
+            <video preload="none" controls playsinline><source src="../videos/depoimento3.mp4" type="video/mp4" /></video>
+          </article>
+        </div>
+
+        <div style="margin-top:2.5rem;padding:1.6rem;border-radius:20px;background:rgba(255,255,255,0.65);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;">
+          <div>
+            <h2 style="margin:0;font-family:var(--font-display);font-size:1.5rem;letter-spacing:-0.02em;">Pronto para começar o seu protocolo?</h2>
+            <p style="margin:0.45rem 0 0;color:var(--ink-soft);">Escolha no catálogo ou fale com a equipe para uma indicação personalizada.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <a class="btn btn--primary" href="catalogo.html">Ir ao catálogo</a>
+            <a class="btn btn--whatsapp" data-wa-text="Olá! Vi os depoimentos e quero agendar na Five Bio.">Agendar agora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="nav__brand" href="index.html">
+        <img src="../imagens/logo.jpg" alt="Five Bio" width="40" height="40" />
+        <span><strong>Five Bio</strong><small>Clinic Injectables</small></span>
+      </a>
+      <p>© <span id="year"></span> Five Bio. Palmas/TO.</p>
+      <a href="https://www.instagram.com/fivebio_aplicacoes/" target="_blank" rel="noopener noreferrer">@fivebio_aplicacoes</a>
+    </div>
+  </footer>
+
+  <a class="back-models" href="../index.html">← Ver modelos</a>
+  <a class="fab-whatsapp" href="https://wa.me/5563974002355?text=Ol%C3%A1!%20Vi%20os%20depoimentos%20e%20quero%20agendar." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5zM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 22zm5.4-7.4c-.3-.1-1.7-.8-2-1s-.5-.1-.7.2c-.2.3-.7 1-.9 1.1s-.3.2-.6.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3 .2.4 2.1 3.2c1.8 1.6 2.8 1.9 3.2 2.1.4.2.8.2 1.1.1.3-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.3-.2-.6-.3z"/></svg>
+  </a>
+  <script src="js/main.js"></script>
+</body>
+</html>

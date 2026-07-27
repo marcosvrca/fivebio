@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Proposta Five Bio — compare Landing, Institucional e One Page com valores e SEO opcional." />
+  <title>Five Bio — Escolha o modelo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="imagens/logo.jpg" type="image/jpeg" />
+  <style>
+    :root {
+      --teal: #5aa8b2;
+      --teal-deep: #3d7a84;
+      --ink: #121417;
+      --ink-soft: #3a4248;
+      --paper: #eef4f5;
+      --white: #fff;
+      --gold: #9a7544;
+      --font-display: "Syne", system-ui, sans-serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 100% 0%, rgba(90, 168, 178, 0.22), transparent 55%),
+        radial-gradient(700px 400px at 0% 100%, rgba(61, 122, 132, 0.14), transparent 50%),
+        linear-gradient(180deg, #f7fbfc, var(--paper));
+    }
+    .wrap {
+      width: min(1180px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: clamp(2.5rem, 7vw, 5rem) 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .brand img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--white);
+    }
+    .brand strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .brand small {
+      display: block;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-size: 0.7rem;
+    }
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+    }
+    .lead {
+      margin: 1rem 0 0;
+      max-width: 54ch;
+      color: var(--ink-soft);
+      font-size: 1.08rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-top: clamp(2rem, 5vw, 3rem);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 1.45rem 1.35rem 1.3rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(18, 20, 23, 0.08);
+      box-shadow: 0 18px 50px rgba(18, 20, 23, 0.08);
+      color: inherit;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 60px rgba(18, 20, 23, 0.14);
+    }
+    .card--featured {
+      background: linear-gradient(160deg, #16343a, #0f171b 55%, #1f3f45);
+      color: var(--white);
+      border-color: transparent;
+    }
+    .card--featured .muted,
+    .card--featured .price-seo,
+    .card--featured .price-total span { color: rgba(255, 255, 255, 0.75); }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: 0.9rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(90, 168, 178, 0.18);
+      color: var(--teal-deep);
+    }
+    .card--featured .badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      letter-spacing: -0.03em;
+    }
+    .muted {
+      margin: 0.75rem 0 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .card ul {
+      margin: 1.1rem 0 1.2rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .card li {
+      font-size: 0.9rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .card--featured li::before { background: #8fd0d8; }
+
+    .pricing {
+      margin: 0 0 1.15rem;
+      padding: 1rem 0 0;
+      border-top: 1px solid rgba(18, 20, 23, 0.1);
+    }
+    .card--featured .pricing {
+      border-top-color: rgba(255, 255, 255, 0.16);
+    }
+    .price-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .price-main span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .card--featured .price-main span { color: rgba(255, 255, 255, 0.7); }
+    .price-main strong {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .price-seo {
+      margin: 0 0 0.7rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .price-seo b {
+      color: var(--gold);
+      font-family: var(--font-display);
+    }
+    .card--featured .price-seo b { color: #e2c08a; }
+    .price-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 14px;
+      background: rgba(90, 168, 178, 0.12);
+      font-size: 0.88rem;
+    }
+    .card--featured .price-total {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .price-total em {
+      font-style: normal;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+      color: var(--white);
+      width: fit-content;
+      text-decoration: none;
+    }
+    .card--featured .cta {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .seo-box {
+      margin-top: 2rem;
+      padding: 1.5rem 1.4rem;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(18, 20, 23, 0.08);
+      box-shadow: 0 14px 40px rgba(18, 20, 23, 0.06);
+    }
+    .seo-box h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+    .seo-box > p {
+      margin: 0.7rem 0 0;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+    .seo-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+      align-items: start;
+    }
+    .seo-grid ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .seo-grid li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+    .seo-grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .seo-price {
+      padding: 1.1rem 1.15rem;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #16343a, #1f3f45);
+      color: var(--white);
+    }
+    .seo-price span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 0.35rem;
+    }
+    .seo-price strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+    }
+    .seo-price p {
+      margin: 0.55rem 0 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+    .plan {
+      padding: 1.15rem 1.1rem 1.2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(18, 20, 23, 0.08);
+      background: rgba(243, 247, 248, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .plan--featured {
+      background: rgba(90, 168, 178, 0.12);
+      border-color: rgba(61, 122, 132, 0.25);
+    }
+    .plan h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .plan .freq {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .plan .amount {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .plan .amount small {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0;
+    }
+    .plan ul {
+      margin: 0.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .plan li {
+      position: relative;
+      padding-left: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .plan li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .note {
+      margin-top: 1.5rem;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      max-width: 72ch;
+    }
+
+    @media (max-width: 960px) {
+      .grid,
+      .seo-grid,
+      .plans { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="imagens/logo.jpg" alt="Five Bio" />
+      <span>
+        <strong>Five Bio</strong>
+        <small>Proposta de site</small>
+      </span>
+    </div>
+    <p class="eyebrow">Apresentação para o cliente</p>
+    <h1>Três modelos. Qual encaixa melhor?</h1>
+    <p class="lead">Valores de entrada justos para começar com qualidade — sem cobrar caro demais do cliente e sem desvalorizar o trabalho. SEO e mensalidade de atualizações são opcionais.</p>
+
+    <div class="grid">
+      <article class="card">
+        <span class="badge">Modelo A</span>
+        <h2>Landing Page</h2>
+        <p class="muted">Uma página única, visual forte, ideal para campanhas e primeira impressão.</p>
+        <ul>
+          <li>Hero + pilares + carrossel</li>
+          <li>Promoções em destaque</li>
+          <li>Vídeos e contato no fluxo</li>
+          <li>Ótima para proposta rápida</li>
+        </ul>
+        <div class="pricing">
+          <div class="price-main">
+            <span>Investimento</span>
+            <strong>R$ 1.500</strong>
+          </div>
+          <p class="price-seo">SEO Google (opcional): <b>+ R$ 800</b></p>
+          <div class="price-total">
+            <span>Total com SEO</span>
+            <em>R$ 2.300</em>
+          </div>
+        </div>
+        <a class="cta" href="/modelo-landing/">Abrir landing</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">Modelo B</span>
+        <h2>Site Institucional</h2>
+        <p class="muted">Várias páginas — melhor para organizar ofertas, catálogo e conteúdos que mudam sempre.</p>
+        <ul>
+          <li>Apresentação em página própria</li>
+          <li>Ofertas atualizáveis</li>
+          <li>Catálogo com WhatsApp</li>
+          <li>Conteúdo, depoimentos, contato</li>
+        </ul>
+        <div class="pricing">
+          <div class="price-main">
+            <span>Investimento</span>
+            <strong>R$ 2.800</strong>
+          </div>
+          <p class="price-seo">SEO Google (opcional): <b>+ R$ 800</b></p>
+          <div class="price-total">
+            <span>Total com SEO</span>
+            <em>R$ 3.600</em>
+          </div>
+        </div>
+        <a class="cta" href="/modelo-institucional/">Abrir institucional</a>
+      </article>
+
+      <article class="card card--featured">
+        <span class="badge">Modelo C · recomendado</span>
+        <h2>One Page Completo</h2>
+        <p class="muted">Todo o conteúdo institucional em uma só página — fluidez da landing com catálogo e pedido no WhatsApp.</p>
+        <ul>
+          <li>Apresentação + ofertas</li>
+          <li>Catálogo com filtros</li>
+          <li>Conteúdo e depoimentos</li>
+          <li>Contato e WhatsApp direto</li>
+        </ul>
+        <div class="pricing">
+          <div class="price-main">
+            <span>Investimento</span>
+            <strong>R$ 2.200</strong>
+          </div>
+          <p class="price-seo">SEO Google (opcional): <b>+ R$ 800</b></p>
+          <div class="price-total">
+            <span>Total com SEO</span>
+            <em>R$ 3.000</em>
+          </div>
+        </div>
+        <a class="cta" href="/modelo-onepage/">Abrir one page</a>
+      </article>
+    </div>
+
+    <section class="seo-box" aria-labelledby="seo-title">
+      <p class="eyebrow">Adicional opcional</p>
+      <h3 id="seo-title">Pacote SEO para o Google</h3>
+      <p>Se o cliente quiser aparecer melhor nas pesquisas (ex.: “aplicação de vitaminas Palmas”), o SEO é cobrado à parte e pode ser somado a qualquer um dos 3 modelos.</p>
+      <div class="seo-grid">
+        <ul>
+          <li>Otimização de títulos, meta descriptions e headings</li>
+          <li>Estrutura amigável para indexação no Google</li>
+          <li>Sitemap, robots.txt e dados estruturados básicos</li>
+          <li>Otimização de imagens e performance inicial</li>
+          <li>Orientação de palavras-chave locais (Palmas/TO)</li>
+          <li>Configuração inicial no Google Search Console</li>
+        </ul>
+        <aside class="seo-price">
+          <span>Adicional único</span>
+          <strong>+ R$ 800</strong>
+          <p>Somado ao valor do modelo escolhido. Não inclui anúncios pagos (Google Ads).</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="seo-box" aria-labelledby="mensalidade-title" style="margin-top:1.2rem;">
+      <p class="eyebrow">Manutenção mensal</p>
+      <h3 id="mensalidade-title">Mensalidade de atualizações</h3>
+      <p>Ideal para a Five Bio, que troca ofertas, preços e conteúdos com frequência. A mensalidade cobre alterações no site já publicado — fora do plano, cada atualização avulsa fica a combinar.</p>
+      <div class="plans">
+        <article class="plan">
+          <h4>Essencial</h4>
+          <p class="freq">Até <strong>2 atualizações por mês</strong></p>
+          <p class="amount">R$ 99 <small>/mês</small></p>
+          <ul>
+            <li>~ a cada 15 dias</li>
+            <li>Preços, textos e ofertas</li>
+            <li>Troca de imagens pontuais</li>
+          </ul>
+        </article>
+        <article class="plan plan--featured">
+          <h4>Frequente</h4>
+          <p class="freq">Até <strong>1 atualização por semana</strong> (4/mês)</p>
+          <p class="amount">R$ 179 <small>/mês</small></p>
+          <ul>
+            <li>Ritmo semanal</li>
+            <li>Campanhas e catálogo</li>
+            <li>Melhor custo-benefício</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <h4>Intensivo</h4>
+          <p class="freq">Até <strong>2 atualizações por semana</strong> (8/mês)</p>
+          <p class="amount">R$ 279 <small>/mês</small></p>
+          <ul>
+            <li>Alta rotatividade</li>
+            <li>Ofertas + conteúdo + vídeos</li>
+            <li>Prioridade no atendimento</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note" style="margin-top:1rem;margin-bottom:0;">O que conta como atualização: mudança de preço, oferta, texto, imagem, vídeo ou item do catálogo. Redesign ou novas páginas não entram na mensalidade.</p>
+    </section>
+
+    <p class="note">Sugestão: <strong>Modelo C (R$ 2.200)</strong> + SEO (R$ 800) = <strong>R$ 3.000</strong>, e mensalidade Frequente (R$ 179/mês) para acompanhar as campanhas do Instagram.</p>
+  </div>
+</body>
+</html>
